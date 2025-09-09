@@ -1,5 +1,7 @@
 # tree-sitter-hdl
 
+![HDL syntax highlighting in Helix editor](./tree-sitter-hdl.png)
+
 A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for HDL (Hardware Description Language), as used in the [nand2tetris](https://www.nand2tetris.org/) course.
 
 This grammar enables syntax highlighting and language support for `.hdl` files in editors that support Tree-sitter, such as [Helix](https://helix-editor.com/).
