@@ -1,0 +1,110 @@
+================================================================================
+Chip with bus pins and parts
+================================================================================
+
+CHIP PC {
+    IN sel[2], in[16], reset;
+    OUT out[16], carry;
+
+    PARTS:
+    Mux16(a=sel, b=in, sel=sel[2], out=out);
+    Not(in=reset, out=notReset);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (chip_definition
+    name: (identifier)
+    header: (chip_header
+      (in_section
+        input_pin_name: (bus_identifier
+          (identifier)
+          (number))
+        input_pin_name: (bus_identifier
+          (identifier)
+          (number))
+        input_pin_name: (identifier))
+      (out_section
+        output_pin_name: (bus_identifier
+          (identifier)
+          (number))
+        output_pin_name: (identifier)))
+    body: (chip_body
+      (parts_body
+        (part
+          chip_name: (identifier)
+          (connection
+            part_pin: (identifier)
+            chip_pin: (identifier))
+          (connection
+            part_pin: (identifier)
+            chip_pin: (identifier))
+          (connection
+            part_pin: (identifier)
+            chip_pin: (bus_identifier
+              (identifier)
+              (number)))
+          (connection
+            part_pin: (identifier)
+            chip_pin: (identifier)))
+        (part
+          chip_name: (identifier)
+          (connection
+            part_pin: (identifier)
+            chip_pin: (identifier))
+          (connection
+            part_pin: (identifier)
+            chip_pin: (identifier)))))))
+
+================================================================================
+Builtin, clocked and commented chip
+================================================================================
+
+// Memory chip with builtin RAM and clocked load
+CHIP Memory {
+    IN in[16], load, address[14];
+    OUT out[16], loadOut;
+
+    BUILTIN RAM16K;
+    CLOCKED load;
+    PARTS:
+    /** Load the RAM from the input bus. */
+    Load(in=load, out=loadOut);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (chip_definition
+    name: (identifier)
+    header: (chip_header
+      (in_section
+        input_pin_name: (bus_identifier
+          (identifier)
+          (number))
+        input_pin_name: (identifier)
+        input_pin_name: (bus_identifier
+          (identifier)
+          (number)))
+      (out_section
+        output_pin_name: (bus_identifier
+          (identifier)
+          (number))
+        output_pin_name: (identifier)))
+    body: (chip_body
+      (builtin_body
+        chip_name: (identifier))
+      (clocked_body
+        (identifier))
+      (parts_body
+        (comment)
+        (part
+          chip_name: (identifier)
+          (connection
+            part_pin: (identifier)
+            chip_pin: (identifier))
+          (connection
+            part_pin: (identifier)
+            chip_pin: (identifier)))))))
