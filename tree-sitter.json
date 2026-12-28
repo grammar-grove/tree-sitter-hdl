@@ -6,9 +6,8 @@
       "camelcase": "Hdl",
       "title": "HDL",
       "scope": "source.hdl",
-      "file-types": [
-        "hdl"
-      ],
+      "path": ".",
+      "file-types": ["hdl"],
       "injection-regex": "^hdl$",
       "class-name": "TreeSitterHdl"
     }
@@ -25,16 +24,7 @@
       }
     ],
     "links": {
-      "repository": "http://github.com/quantonganh/tree-sitter-hdl"
+      "repository": "https://github.com/grammar-grove/tree-sitter-hdl"
     }
-  },
-  "bindings": {
-    "c": true,
-    "go": true,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true,
-    "zig": false
   }
 }

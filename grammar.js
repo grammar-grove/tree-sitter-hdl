@@ -8,105 +8,49 @@
 // @ts-check
 
 module.exports = grammar({
-    name: "hdl",
+  name: "hdl",
 
-    extras: $ => [
-        /\s/,
-        $.comment
-    ],
-    
-    rules: {
-        source_file: $ => repeat($._definition),
+  extras: ($) => [/\s/, $.comment],
 
-        _definition: $ => $.chip_definition,
+  rules: {
+    source_file: ($) => repeat($._definition),
 
-        chip_definition: $ => seq(
-            'CHIP',
-            field('name', $.identifier),
-            '{',
-            field('header', $.chip_header),
-            field('body', $.chip_body),
-            '}'
-        ),
+    _definition: ($) => $.chip_definition,
 
-        chip_header: $ => seq(
-            $.in_section,
-            $.out_section,
-        ),
+    chip_definition: ($) =>
+      seq("CHIP", field("name", $.identifier), "{", field("header", $.chip_header), field("body", $.chip_body), "}"),
 
-        in_section: $ => seq(
-            'IN',
-            commaSep1(field('input_pin_name', choice($.identifier, $.bus_identifier))),
-            ';'
-        ),
+    chip_header: ($) => seq($.in_section, $.out_section),
 
-        out_section: $ => seq(
-            'OUT',
-            commaSep1(field('output_pin_name', choice($.identifier, $.bus_identifier))),
-            ';'
-        ),
+    in_section: ($) => seq("IN", commaSep1(field("input_pin_name", choice($.identifier, $.bus_identifier))), ";"),
 
-        bus_identifier: $ => seq(
-            $.identifier,
-            '[',
-            $.number,
-            ']'
-        ),
-        
-        chip_body: $ => repeat1(choice(
-            $.builtin_body,
-            $.clocked_body,
-            $.parts_body
-        )),
+    out_section: ($) => seq("OUT", commaSep1(field("output_pin_name", choice($.identifier, $.bus_identifier))), ";"),
 
-        builtin_body: $ => seq(
-            'BUILTIN',
-            field('chip_name', $.identifier),
-            ';'
-        ),
+    bus_identifier: ($) => seq($.identifier, "[", $.number, "]"),
 
-        clocked_body: $ => seq(
-            'CLOCKED',
-            commaSep1($.identifier),
-            ';'
-        ),
+    chip_body: ($) => repeat1(choice($.builtin_body, $.clocked_body, $.parts_body)),
 
-        parts_body: $ => seq(
-            'PARTS',
-            ':',
-            repeat($.part)
-        ),
+    builtin_body: ($) => seq("BUILTIN", field("chip_name", $.identifier), ";"),
 
-        part: $ => seq(
-            field('chip_name', $.identifier),
-            '(',
-            optional(commaSep1($.connection)),
-            ')',
-            ';'
-        ),
+    clocked_body: ($) => seq("CLOCKED", commaSep1($.identifier), ";"),
 
-        connection: $ => seq(
-            field('part_pin', $.identifier),
-            '=',
-            field('chip_pin', choice($.identifier, $.bus_identifier))
-        ),
+    parts_body: ($) => seq("PARTS", ":", repeat($.part)),
 
-        identifier_list: $ => seq(
-            $.identifier,
-            repeat(seq(',', $.identifier))
-        ),
+    part: ($) => seq(field("chip_name", $.identifier), "(", optional(commaSep1($.connection)), ")", ";"),
 
-        identifier: _ => /[A-Za-z_][A-Za-z0-9_]*/,
+    connection: ($) =>
+      seq(field("part_pin", $.identifier), "=", field("chip_pin", choice($.identifier, $.bus_identifier))),
 
-        number: _ => /\d+/,
-        
-        comment: _ => token(choice(
-            seq('//', /.*/),
-            seq('/**', repeat(/[^*]|\*[^/]/), '*/')
-        )),
-    }
+    identifier_list: ($) => seq($.identifier, repeat(seq(",", $.identifier))),
+
+    identifier: (_) => /[A-Za-z_][A-Za-z0-9_]*/,
+
+    number: (_) => /\d+/,
+
+    comment: (_) => token(choice(seq("//", /.*/), seq("/**", repeat(/[^*]|\*[^/]/), "*/"))),
+  },
 });
 
 function commaSep1(rule) {
-    return seq(rule, repeat(seq(',', rule)))
+  return seq(rule, repeat(seq(",", rule)));
 }
